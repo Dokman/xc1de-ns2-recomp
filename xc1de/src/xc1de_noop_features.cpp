@@ -2,13 +2,12 @@
 // No-op implementations of the Xenoblade Chronicles: Definitive Edition only features (nav overlay, party leader switching, button
 // prompts, voice subtitles). They keep the exact API of the original modules so xc1de_boot.cpp still compiles
 // unchanged. Every function does nothing; the originals are archived in xc1de/reference-xc1de-only/ (not built).
-// Replace each stub with a real XC1 DE implementation only once the game boots.
+// Replace each stub with a real XC1 DE implementation only once the game boots. The button prompts are real now: xc1de_prompts.cpp.
 #include <cstdint>
 
 #include "xc1de_nav_overlay.h"
 #include "xc1de_party_overlay.h"
 #include "xc1de_party_switch.h"
-#include "xc1de_prompts.h"
 #include "voice/xc1de_voice_overlay.h"
 
 namespace xc1de::nav {
@@ -32,17 +31,6 @@ bool is_chord_ready() { return false; }
 void set_pad_modifiers(bool, bool) {}
 SwitchHudPreview switch_hud_preview() { return {}; }
 }  // namespace xc1de::party
-
-namespace xc1de::prompts {
-void set_main_base(uint64_t) {}
-void note_pad_kind(int) {}
-bool is_active() { return false; }
-bool swap_confirm_active() { return false; }
-bool keyboard_style_active() { return false; }
-void note_last_device(int) {}
-void tick() {}
-void shutdown() {}
-}  // namespace xc1de::prompts
 
 namespace xc1de::voice {
 void init(uint64_t) {}

@@ -64,6 +64,7 @@ add_library(xc1de_rt SHARED
     "${XC1DE_ROOT}/xc1de/src/opus301.cpp"
     "${XC1DE_ROOT}/xc1de/src/audio301.cpp"
     "${XC1DE_ROOT}/xc1de/src/xc1de_noop_features.cpp"
+    "${XC1DE_ROOT}/xc1de/src/xc1de_prompts.cpp"
     src/xc1de_rt.def)
 target_include_directories(xc1de_rt PRIVATE
     "${NXRT_RECOMP_INCLUDE}"
